@@ -1,6 +1,6 @@
 # Noorshell 🚀
 
-A professional-grade, custom Unix shell written from scratch in C for macOS and Linux systems. Built to implement core operating system abstractions and low-level POSIX system calls.
+A Unix shell written from scratch in C for macOS and Linux. Built to learn how a shell works under the hood: process creation, pipes, and file descriptors, using POSIX system calls directly.
 
 ---
 
@@ -14,7 +14,7 @@ A professional-grade, custom Unix shell written from scratch in C for macOS and 
   * `exit` (cleanly terminates the REPL session).
 * **I/O Redirection:** Supports both input (`<`) and output (`>`) file redirection using `open()`, `dup2()`, and file descriptor manipulation.
 * **Background Execution (`&`):** Allows non-blocking asynchronous process execution, returning control to the prompt instantly while printing background PIDs.
-* **POSIX Piping (`|`):** Implements bidirectional process chaining using `pipe()`, routing the standard output of a left-hand command directly into the standard input of a right-hand command.
+* **POSIX Piping (`|`):** Connects two commands with a single pipe using `pipe()` and `dup2()`, routing the standard output of a left-hand command directly into the standard input of a right-hand command.
 
 ---
 
