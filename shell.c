@@ -7,11 +7,29 @@
 
 #define MAX_ARGS 64
 
+// Reap any background jobs that have finished, without blocking.
+// waitpid(-1, ..., WNOHANG) returns 0 as soon as no finished child is left,
+// so the prompt never waits on a job that is still running. Foreground
+// commands are waited on by PID, so they are never picked up here.
+static void reap_background_jobs(void) {
+    int status;
+    pid_t pid;
+    while ((pid = waitpid(-1, &status, WNOHANG)) > 0) {
+        if (WIFEXITED(status)) {
+            printf("[Done] PID %d (exit %d)\n", pid, WEXITSTATUS(status));
+        } else if (WIFSIGNALED(status)) {
+            printf("[Done] PID %d (killed by signal %d)\n", pid, WTERMSIG(status));
+        }
+    }
+}
+
 int main() {
     char *line = NULL;
     size_t bufsize = 0;
     
     while(1) {
+        reap_background_jobs();
+
         char cwd[1024];
         if (getcwd(cwd, sizeof(cwd)) != NULL) {
             printf("noor-shell:%s> ", cwd);
