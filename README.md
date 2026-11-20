@@ -1,6 +1,6 @@
-# Noorshell 🚀
+# Noorshell
 
-A professional-grade, custom Unix shell written from scratch in C for macOS and Linux systems. Built to implement core operating system abstractions and low-level POSIX system calls.
+A custom Unix shell written from scratch in C for macOS and Linux systems. Built to implement core operating system abstractions and low-level POSIX system calls.
 
 ---
 
