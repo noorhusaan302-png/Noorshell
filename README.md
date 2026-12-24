@@ -27,9 +27,13 @@ A custom Unix shell written from scratch in C for macOS and Linux systems. Built
 ### Quick Start
 1. Compile the shell:
    ```bash
-   gcc shell.c -o shell
+   make
    ```
 2. Run your custom shell:
    ```bash
    ./shell
+   ```
+3. Run the tests:
+   ```bash
+   make test
    ```
